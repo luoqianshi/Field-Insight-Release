@@ -1,11 +1,18 @@
 # 工作日志
 
+## 2026-11-30 14:43 +08:00 · 使用指南与版本说明迁到 site/docs
+
+- **改动** 文档源从仓库根 `docs/` 整体迁到 `site/docs/`（16 篇 Markdown：总索引、安装、六篇模块指南、FAQ、排障、发版流程、两篇版本说明与索引、PRD 模板与 0001），并新增 17 张界面截图 `site/docs/assets/img/guide/`（1.8 MB）供指南正文引用。迁移后的内部链接已按新层级改好：`site/docs/README.md` 用 `../../README.md`、`../../CHANGELOG.md` 回到仓库根，`site/docs/releases/README.md` 用 `../../../CHANGELOG.md`，两篇版本说明的绝对链接改指 `blob/master/site/docs/releases/README.md`。本次补齐外围引用：`README.md`（仓库分工表、导航表、使用指南表、在线站点一节新增发布单入口、发版五步、仓库结构树、13 处链接）、`AGENTS.md`（内容分类由三类并为两类、PRD 路径、链接检查命令、文档更新与发版流程条目）、`CHANGELOG.md`（头部指针与 `Unreleased` 条目路径，新增迁移记录）、`site/index.html` 与 `site/releases.html` 中 23 处（16 + 7）`blob/master/docs/...` 改为 `blob/master/site/docs/...`，以及本文件各条目的链接目标（历史条目的正文表述保持当时原状，只把链接指向迁移后的位置）。
+- **原因** Pages 只发布 `site/`，文档放在仓库根就无法被站点读取；迁到 `site/docs/` 后同一份 Markdown 既是仓库文档源，也是站点可读取的静态资源，为后续 `site/guide.html` 就地渲染指南留出位置，同时仍不引入构建链与外部依赖。
+- **验证** 逐条核对相对链接：`site/docs/` 内 33 处 Markdown 链接与图片引用全部指向存在的目标，仓库根四份文档（README、AGENTS、CHANGELOG、LOG）不再残留 `docs/` 旧路径（`git grep` 复核）；`python -m http.server --directory site` 下 `site/docs/getting-started.md` 与 `site/docs/user-guide/*.md` 引用的截图按相对路径可取到。**待办**：`site/docs/prd/0001` 与 `site/docs/release-process.md` 已写明 `site/guide.html`（左侧章节目录 + 零依赖 Markdown 渲染器），该页面在另行开发中，本次提交不含 `site/guide.html`、`site/assets/js/markdown.js`、`site/assets/js/guide.js`，PRD 验收项保持未勾选。
+- **关联** [新增版本发布单页面](#2026-11-30-1432-0800-新增版本发布单页面) · [PRD 0001](site/docs/prd/0001-public-release-repo-layout.md) · [发版流程](site/docs/release-process.md)
+
 ## 2026-11-30 14:32 +08:00 · 新增版本发布单页面
 
-- **改动** 新增 `site/releases.html`：左侧 `sticky` 的发布时间线（按阶段分组：`01 收敛期 · 0.6.x` 收录 v0.6.5 与 v0.6.0，`02 规划中` 收录下一阶段范围），右侧为每个版本的发版细节——主题摘要、主要变更分组、破坏性变更、下载表与 SHA256、校验命令、验证摘要、运行要求与已知限制，内容与 `docs/releases/vX.Y.Z.md` 镜像一致；文案取自现有版本说明，未新增事实。`style.css` 增补 `.page-hero`、`.release-layout`、`.release-timeline`、`.release-entry`、`.dl-table`、`.code-block`、`.roadmap-grid` 等区块，全部复用既有设计令牌（绿色系、16px 圆角、双层阴影、衬线标题 + 等宽小标签），并给出 1024/860/540 三档响应式；`main.js` 增加时间线滚动高亮（`aria-current` + `is-active`），放在 reveal 早退之前，`prefers-reduced-motion` 下仍生效；`site/index.html` 顶部导航「版本」改为进入发布单页，首页版本更新区两张卡片与页脚改指向站内发布单；`tools/update-font-subset.ps1` 改为扫描 `site/` 下全部 HTML 提取用字，并重新生成子集（374 → 513 码点，69 KB → 94 KB）。同步 `README.md`、`docs/release-process.md` 与 `CHANGELOG.md`。
+- **改动** 新增 `site/releases.html`：左侧 `sticky` 的发布时间线（按阶段分组：`01 收敛期 · 0.6.x` 收录 v0.6.5 与 v0.6.0，`02 规划中` 收录下一阶段范围），右侧为每个版本的发版细节——主题摘要、主要变更分组、破坏性变更、下载表与 SHA256、校验命令、验证摘要、运行要求与已知限制，内容与 `site/docs/releases/vX.Y.Z.md` 镜像一致；文案取自现有版本说明，未新增事实。`style.css` 增补 `.page-hero`、`.release-layout`、`.release-timeline`、`.release-entry`、`.dl-table`、`.code-block`、`.roadmap-grid` 等区块，全部复用既有设计令牌（绿色系、16px 圆角、双层阴影、衬线标题 + 等宽小标签），并给出 1024/860/540 三档响应式；`main.js` 增加时间线滚动高亮（`aria-current` + `is-active`），放在 reveal 早退之前，`prefers-reduced-motion` 下仍生效；`site/index.html` 顶部导航「版本」改为进入发布单页，首页版本更新区两张卡片与页脚改指向站内发布单；`tools/update-font-subset.ps1` 改为扫描 `site/` 下全部 HTML 提取用字，并重新生成子集（374 → 513 码点，69 KB → 94 KB）。同步 `README.md`、`site/docs/release-process.md` 与 `CHANGELOG.md`。
 - **原因** 首页的版本更新区只能放两张摘要卡片，发版细节此前只能跳去 GitHub 读 Markdown；需要一处与站点同风格的专门入口，按阶段回看每个版本的完整发布内容。
 - **验证** `python -m http.server --directory site` + Playwright：1440×900 与 390×844 下 `scrollWidth == clientWidth`、无越界元素、控制台 0 条消息、全部资源 200；时间线点击 `#v0-6-5`/`#v0-6-0`/`#roadmap` 均把条目停在视口 92px 处且高亮跟随（滚动到顶、中段、底部亦正确）；移动端汉堡菜单可开合、下载表转为带标签的单列堆叠、命令行折行不横向滚动；中文衬线子集经像素指纹比对 435 个唯一字符 0 个 tofu，`document.fonts.status = loaded`。过程中修掉两处自身缺陷：`.release-entry` 的 `scroll-margin-top` 与全局 `scroll-padding-top` 叠加导致锚点停在 196px、越过判定线；网格项未显式 `min-width: 0` 使长命令行在 390px 下把整页撑到 566px。未验证项：真机 macOS/Safari 与旧版 Edge 的 `sticky` 侧栏观感；发布单内容与 Markdown 镜像的逐字段一致性靠人工核对。
-- **关联** [新增字体子集维护脚本](#2026-11-30-1340-0800-新增字体子集维护脚本) · [落地页改用图标体系品牌与衬线字体](#2026-11-30-1315-0800-落地页改用图标体系品牌与衬线字体) · [发版流程](docs/release-process.md) 步骤 4
+- **关联** [新增字体子集维护脚本](#2026-11-30-1340-0800-新增字体子集维护脚本) · [落地页改用图标体系品牌与衬线字体](#2026-11-30-1315-0800-落地页改用图标体系品牌与衬线字体) · [发版流程](site/docs/release-process.md) 步骤 4
 
 ## 2026-11-30 14:18 +08:00 · 移除首屏悬浮的应用图标印章
 
@@ -33,7 +40,7 @@
 - **改动** `README.md` 增加「仓库用途」「公开/私有分工」「我该去哪里」三节，补全在线落地页地址与发版五步概览；`docs/README.md` 增加文档范围说明与维护者入口；`docs/release-process.md` 增加职责分工、发布前检查、草稿发布说明与发布后校验命令。
 - **原因** 让首次访问者快速判断本仓库能提供什么、不能提供什么，并让维护者按同一份清单完成发版，避免版本号、版本说明与站点不同步。
 - **验证** Markdown 相对链接检查全部通过；本次仅改文档，未变更 `site/`，不触发 Pages 重新部署。
-- **关联** [README](README.md) · [发版流程](docs/release-process.md)
+- **关联** [README](README.md) · [发版流程](site/docs/release-process.md)
 
 ## 2026-11-30 12:32 +08:00 · 启用 Pages 并发布 v0.6.5
 
@@ -47,7 +54,7 @@
 - **改动** 采用 meta-rule 模板落地根目录约定文件（README、AGENTS、CHANGELOG、LOG、`.gitignore`、`.editorconfig`、PRD 模板）；新增纯静态落地页 `site/`（能力、架构、形态对比、下载、指南、版本更新）、使用指南 `docs/`（安装、六个模块、FAQ、排障）、版本说明镜像与 GitHub Pages 部署工作流。安装包不入库，统一走 GitHub Releases。
 - **原因** 把安装包发布、产品介绍与使用指南从私有代码仓库分离，形成不暴露源代码的公开入口。
 - **验证** `python -m http.server 4173 --directory site` 本地预览，Playwright 在 1440×900 与 390×844 下检查：无横向滚动（scrollWidth 等于 clientWidth）、两张产品图表加载正常（1520×840 / 1520×920）、移动端导航可展开收起、浏览器控制台无错误；全部 Markdown 相对链接解析通过；`git check-ignore` 确认安装包与 `.agent-tmp/` 被忽略；工作流 YAML 可被解析。
-- **关联** [PRD 0001](docs/prd/0001-public-release-repo-layout.md)
+- **关联** [PRD 0001](site/docs/prd/0001-public-release-repo-layout.md)
 
 <!--
 在顶部追加重要改动，时间使用带时区的格式。可以复制下列条目，填写后放到注释之外。

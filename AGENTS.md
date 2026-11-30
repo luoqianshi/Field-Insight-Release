@@ -3,9 +3,8 @@
 ## 项目入口
 
 - 从 [`README.md`](README.md) 了解仓库定位、下载入口与目录结构。
-- 本仓库是 Field-Insight（田间智瞰）的**公开发布仓库**，只包含三类内容：
-  - `site/` — 纯静态产品落地页，GitHub Pages 发布根，无构建链、无外部依赖。
-  - `docs/` — 产品使用指南、版本说明镜像、PRD。
+- 本仓库是 Field-Insight（田间智瞰）的**公开发布仓库**，只包含两类内容：
+  - `site/` — 纯静态站点，GitHub Pages 发布根，无构建链、无外部依赖：落地页 `index.html`、版本发布单 `releases.html`，以及文档源 `site/docs/`（使用指南、版本说明镜像、PRD 与指南配图）。
   - GitHub Releases — Windows 安装包、便携版与 `SHA256SUMS.txt`。
 - 目标远程地址统一为 `https://github.com/luoqianshi/Field-Insight-Release`；仓库改名时必须全局替换 README、`site/index.html` 与本文件中的该地址。
 
@@ -17,7 +16,7 @@
 
 ## 临时产物与仓库结构
 
-- 讨论、评估和规划默认在对话中交付。任务明确要求保存方案时，沿用 `docs/prd/` 或 `.trae/documents/`。
+- 讨论、评估和规划默认在对话中交付。任务明确要求保存方案时，沿用 `site/docs/prd/` 或 `.trae/documents/`。
 - 临时草稿、日志和中间产物优先写入仓库外的任务临时目录。必须写入工作树时，统一放在根目录的 `.agent-tmp/` 下。
 - 调用 Superpowers 等会生成文件的工作流前，确认输出位置符合本约定。工具必须写入约定以外且任务未指定的位置时，先说明路径并取得确认。提交行为沿用本仓库的授权约定。
 - 新增顶层目录，或新增和修改 `.codex/`、`.qoder/`、`.trae/` 中的项目配置，应有当前任务的明确依据。其他交付文件沿用现有目录结构。
@@ -33,8 +32,8 @@
 # 本地预览站点（纯静态，无构建）
 python -m http.server 4173 --directory site
 
-# 检查 Markdown 相对链接目标是否存在（示例：逐条核对 docs 内的链接）
-Select-String -Path docs\**\*.md,docs\*.md -Pattern '\]\((?!https?://)' -AllMatches
+# 检查 Markdown 相对链接目标是否存在（示例：逐条核对站点文档内的链接）
+Select-String -Path site\docs\**\*.md,site\docs\*.md -Pattern '\]\((?!https?://)' -AllMatches
 
 # 确认忽略规则生效
 git check-ignore -v release-artifacts\demo.exe .agent-tmp\scratch.txt
@@ -48,8 +47,8 @@ git diff --cached --name-status
 
 ## 文档更新
 
-- 影响安装、使用或验证方式时，同步更新 `README.md`、`docs/getting-started.md` 与 `site/index.html` 中的对应表述。
-- App 新版本发布时同步：`docs/releases/vX.Y.Z.md`、`docs/releases/README.md` 索引、站点首屏版本号与下载文件表、`CHANGELOG.md` 的 `Unreleased`。
+- 影响安装、使用或验证方式时，同步更新 `README.md`、`site/docs/getting-started.md` 与 `site/index.html` 中的对应表述。
+- App 新版本发布时同步：`site/docs/releases/vX.Y.Z.md`、`site/docs/releases/README.md` 索引、站点首屏版本号与下载文件表、`site/releases.html` 发布单的时间线条目与版本区块、`CHANGELOG.md` 的 `Unreleased`。
 - 项目采用 PRD 时，较大需求先定义范围和验收标准。原型验证改变需求时，同步更新相关 PRD。
 - 完成重要改动后，在 `LOG.md` 顶部增加一条记录，包含时间、改动、原因和验证结果。
 
@@ -57,4 +56,4 @@ git diff --cached --name-status
 
 - 默认分支 `master`；提交信息使用 Conventional Commits（`feat` / `fix` / `docs` / `chore` 等）。
 - 执行提交、推送或发版前，确认当前任务已授权相应操作；不擅自创建远程仓库或推送。
-- 发版流程以 [`docs/release-process.md`](docs/release-process.md) 为准：私有仓库构建与验证 → 计算 SHA256 → 本仓库 Releases 上传产物 → 同步版本说明与站点 → 提交。
+- 发版流程以 [`site/docs/release-process.md`](site/docs/release-process.md) 为准：私有仓库构建与验证 → 计算 SHA256 → 本仓库 Releases 上传产物 → 同步版本说明与站点 → 提交。

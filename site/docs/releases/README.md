@@ -18,4 +18,4 @@ Field-Insight（田间智瞰）每个对外版本的变更、下载文件与校�
 
 - [安装与首次启动](../getting-started.md)
 - [发版流程](../release-process.md)
-- [CHANGELOG](../../CHANGELOG.md)
+- [CHANGELOG](../../../CHANGELOG.md)

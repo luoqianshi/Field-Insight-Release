@@ -1,7 +1,7 @@
 # 变更记录
 
 本文件记录本仓库自身（公开发布入口、落地页、使用指南）的变化，与 App 版本号解耦。
-App 每个版本的对外说明见 [`docs/releases/`](docs/releases/README.md)。
+App 每个版本的对外说明见 [`site/docs/releases/`](site/docs/releases/README.md)。
 
 ## Unreleased
 
@@ -11,15 +11,16 @@ App 每个版本的对外说明见 [`docs/releases/`](docs/releases/README.md)�
 - 静态产品落地页 `site/`：产品能力、技术架构、两种运行形态、下载与系统要求、使用指南入口、版本更新。
 - 版本发布单页面 `site/releases.html`：左侧为按阶段导航的发布时间线（滚动时高亮当前版本），右侧为每个版本的主题、主要变更、破坏性变更、下载表与 SHA256、验证摘要、运行要求与已知限制，并收录尚未发布的下一阶段范围。顶部导航「版本」与首页版本更新区、页脚均指向该页面。
 - `tools/update-font-subset.ps1` 改为扫描 `site/` 下全部 HTML 页面提取用字，新增站点页面无需再改脚本。
-- 产品使用指南 `docs/`：安装与首次启动、六个模块指南、常见问题、排障、发版流程。
-- 版本说明镜像 `docs/releases/`：收录 v0.6.0、v0.6.5。
+- 产品使用指南 `site/docs/`：安装与首次启动、六个模块指南、常见问题、排障、发版流程，并配 17 张界面截图（`site/docs/assets/img/guide/`）。
+- 版本说明镜像 `site/docs/releases/`：收录 v0.6.0、v0.6.5。
 - GitHub Pages 部署工作流 `.github/workflows/deploy-pages.yml`，仅发布 `site/`。
 
 ### 变更
 
-- `README.md` 增加仓库用途、公开/私有仓库分工与导航表；在线落地页标注为已上线，并补充发版五步概览。
-- `docs/README.md` 补充文档范围说明与维护者发版入口。
-- `docs/release-process.md` 增加职责分工、发布前检查、草稿发布说明与发布后校验命令。
+- `README.md` 增加仓库用途、公开/私有仓库分工与导航表；在线站点补充落地页与版本发布单两个入口，并补充发版五步概览。
+- `site/docs/README.md` 补充文档范围说明与维护者发版入口。
+- `site/docs/release-process.md` 增加职责分工、发布前检查、草稿发布说明、站点发布单同步步骤与发布后校验命令。
+- 文档源从仓库根 `docs/` 迁到 `site/docs/`：`site/` 是 Pages 发布根，文档因此同时是仓库文档源与站点可读取的静态资源；`README.md`、`AGENTS.md`、`CHANGELOG.md` 与站点内的 `docs/...` 引用同步改为 `site/docs/...`。
 
 <!--
 把用户可感知的变化写在 Unreleased 下，按需要使用新增、变更、修复或移除等小节。

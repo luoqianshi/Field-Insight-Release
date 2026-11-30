@@ -9,8 +9,8 @@
 本仓库只做四件事：
 
 1. **发布完整版安装包**：Windows 安装包、便携版与 `SHA256SUMS.txt` 只通过 [GitHub Releases](https://github.com/luoqianshi/Field-Insight-Release/releases) 分发，二进制不入 Git。
-2. **沉淀并部署产品落地页**：[`site/`](site/index.html) 为纯静态页面，通过 GitHub Pages 发布，不引入构建链与外部依赖。
-3. **沉淀产品使用指南**：[`docs/`](docs/README.md) 保存安装、模块操作、FAQ 与排障文档，随版本持续更新。
+2. **沉淀并部署产品站点**：[`site/`](site/index.html) 为纯静态页面（落地页、版本发布单与 `site/docs/` 文档源），通过 GitHub Pages 发布，不引入构建链与外部依赖。
+3. **沉淀产品使用指南**：[`site/docs/`](site/docs/README.md) 保存安装、模块操作、FAQ 与排障文档，随版本持续更新。
 4. **隔离公开与私有内容**：公开仓库只保留对外内容，源代码、模型权重、数据集与内部研发记录留在私有仓库，代码暂不开源也能正常发布产品。
 
 ### 与私有代码仓库的分工
@@ -19,9 +19,9 @@
 |---|---|---|
 | 源代码、模型权重、示例数据 | 不包含 | 全部在此维护 |
 | 安装包二进制 | Releases 分发，不入 Git | 构建、冻结验证与内部测试 |
-| 产品落地页 | `site/` | 不维护 |
-| 使用指南 | `docs/` | 内部 PRD、bug/update 记录 |
-| 版本说明 | `docs/releases/` 对外镜像 | `VERSIONS.md` 完整版本历史 |
+| 产品落地页与发布单 | `site/` | 不维护 |
+| 使用指南 | `site/docs/` | 内部 PRD、bug/update 记录 |
+| 版本说明 | `site/docs/releases/` 对外镜像 | `VERSIONS.md` 完整版本历史 |
 | 问题反馈 | Issues | 内部缺陷跟踪 |
 
 ### 我该去哪里
@@ -30,7 +30,7 @@
 |---|---|
 | 下载并安装 | [下载最新版本](#下载最新版本) |
 | 了解产品能力 | [在线落地页](https://luoqianshi.github.io/Field-Insight-Release/) |
-| 学习具体操作 | [使用指南](docs/README.md) |
+| 学习具体操作 | [使用指南](site/docs/README.md) |
 | 反馈问题 | [Issues](https://github.com/luoqianshi/Field-Insight-Release/issues) |
 | 查看源代码 | 暂未开源，见[仓库分工](#与私有代码仓库的分工) |
 
@@ -44,7 +44,7 @@
 | `TianJianZhiKan-v0.6.5-win-x64.zip` | 免安装便携版，解压后运行 `win-unpacked\TianJianZhiKan.exe` |
 | `SHA256SUMS.txt` | 上述两个文件的 SHA256 校验清单 |
 
-> 安装包未做代码签名，Windows SmartScreen 会提示「未知发布者」，点击「更多信息 → 仍要运行」即可继续。安装步骤见 [安装与首次启动](docs/getting-started.md)。
+> 安装包未做代码签名，Windows SmartScreen 会提示「未知发布者」，点击「更多信息 → 仍要运行」即可继续。安装步骤见 [安装与首次启动](site/docs/getting-started.md)。
 
 ## 产品能力
 
@@ -68,35 +68,36 @@
 
 | 文档 | 内容 |
 |---|---|
-| [使用指南总索引](docs/README.md) | 按「新用户 → 日常使用 → 遇到问题 → 版本与发布」编排 |
-| [安装与首次启动](docs/getting-started.md) | 下载渠道、安装向导、便携版、SmartScreen、数据目录 |
-| [模块指南](docs/user-guide/01-data-management.md) | 数据管理、数据处理、数据集管理、算法广场、计数与运行记录、设置与存储 |
-| [常见问题](docs/faq.md) | 未签名提示、CPU 推理耗时、数据位置等 |
-| [排障手册](docs/troubleshooting.md) | 启动失败、模型加载、端口占用、长路径等 |
+| [使用指南总索引](site/docs/README.md) | 按「新用户 → 日常使用 → 遇到问题 → 版本与发布」编排 |
+| [安装与首次启动](site/docs/getting-started.md) | 下载渠道、安装向导、便携版、SmartScreen、数据目录 |
+| [模块指南](site/docs/user-guide/01-data-management.md) | 数据管理、数据处理、数据集管理、算法广场、计数与运行记录、设置与存储 |
+| [常见问题](site/docs/faq.md) | 未签名提示、CPU 推理耗时、数据位置等 |
+| [排障手册](site/docs/troubleshooting.md) | 启动失败、模型加载、端口占用、长路径等 |
 
-## 在线落地页
+## 在线站点
 
-落地页源码位于 [`site/`](site/index.html)，通过 GitHub Pages 发布：
+站点源码位于 [`site/`](site/index.html)，通过 GitHub Pages 发布：
 
-<https://luoqianshi.github.io/Field-Insight-Release/>
+- 落地页 <https://luoqianshi.github.io/Field-Insight-Release/>
+- 版本发布单 <https://luoqianshi.github.io/Field-Insight-Release/releases.html>
 
-修改 `site/` 后推送到 `master`，[Pages 工作流](.github/workflows/deploy-pages.yml) 会自动重新部署。
+修改 `site/`（含 `site/docs/`）后推送到 `master`，[Pages 工作流](.github/workflows/deploy-pages.yml) 会自动重新部署。指南正文以 Markdown 沉淀在 `site/docs/`，GitHub 上直接渲染阅读。
 
 ## 版本记录
 
 - [版本发布单](https://luoqianshi.github.io/Field-Insight-Release/releases.html)：站内页面，左侧按阶段导航的发布时间线，右侧每个版本的发版细节。
-- [版本说明索引](docs/releases/README.md)：每个版本的变更、下载表与 SHA256。
+- [版本说明索引](site/docs/releases/README.md)：每个版本的变更、下载表与 SHA256。
 - [CHANGELOG](CHANGELOG.md)：本仓库自身的站点、文档与发布入口变化。
 - App 内部完整版本历史由私有代码仓库维护，不在本仓库公开。
 
 ## 发版流程
 
-维护者发布新版本时按以下五步执行，完整命令与检查项见 [发版流程](docs/release-process.md)：
+维护者发布新版本时按以下五步执行，完整命令与检查项见 [发版流程](site/docs/release-process.md)：
 
 1. **构建**：在私有仓库完成冻结验证与安装包构建（后端测试、前端构建、`electron-builder`）。
 2. **校验**：计算 `setup.exe` 与 `zip` 的 SHA256，生成 `SHA256SUMS.txt`。
 3. **发布**：在本仓库创建 `vX.Y.Z` Release，上传安装包、便携版与校验清单。
-4. **同步**：新增 `docs/releases/vX.Y.Z.md` 与索引，更新 `site/index.html` 中的版本号与下载表。
+4. **同步**：新增 `site/docs/releases/vX.Y.Z.md` 与索引，更新 `site/index.html` 的版本号与下载表、`site/releases.html` 的发布单区块。
 5. **记录**：更新 `CHANGELOG.md` 与 `LOG.md`，提交并推送 `master`。
 
 版本一致性要求：`electron/package.json`、Git tag、Release 标题、版本说明文件名与站点版本号必须一致。
@@ -110,8 +111,8 @@
 ├── CHANGELOG.md           # 本仓库变更记录
 ├── LOG.md                 # 重要改动工作日志
 ├── .github/workflows/     # GitHub Pages 部署
-├── site/                  # 静态落地页与版本发布单（Pages 发布根）
-└── docs/                  # 使用指南、版本说明、发版流程与 PRD
+└── site/                  # Pages 发布根：落地页、版本发布单，以及 docs/ 文档源
+    └── docs/              # 使用指南、版本说明、发版流程与 PRD（含 guide/ 配图）
 ```
 
 ## 维护与验证
@@ -130,4 +131,4 @@ python -m http.server 4173 --directory site
 git status --short --untracked-files=all
 ```
 
-发版与文档同步流程见 [发版流程](docs/release-process.md)。
+发版与文档同步流程见 [发版流程](site/docs/release-process.md)。

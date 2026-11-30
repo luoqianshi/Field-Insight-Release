@@ -36,6 +36,10 @@ Get-FileHash .\TianJianZhiKan-v0.6.5-win-x64-setup.exe -Algorithm SHA256
 - 后端只监听 `127.0.0.1` 的动态端口，不对外网开放。
 - 首次启动会在数据根写入默认 `models.yaml` 模型清单模板（仅缺失时播种），并创建 `data`、`output`、`datasets`、`results`、`models`、`config`、`logs` 等目录。
 
+窗口出现后即为首页工作台，可从这里进入四个模块，也可查看最近活动。
+
+![首页工作台：左侧模块导航与首页概览](assets/img/guide/01-home.png)
+
 ## 5. 便携版
 
 解压 `TianJianZhiKan-v0.6.5-win-x64.zip` 后，进入 `win-unpacked` 目录，双击 `TianJianZhiKan.exe` 运行。便携版与安装版共用同一数据根，切换版本不会丢失业务数据。
