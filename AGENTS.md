@@ -4,7 +4,7 @@
 
 - 从 [`README.md`](README.md) 了解仓库定位、下载入口与目录结构。
 - 本仓库是 Field-Insight（田间智瞰）的**公开发布仓库**，只包含两类内容：
-  - `site/` — 纯静态站点，GitHub Pages 发布根，无构建链、无外部依赖：落地页 `index.html`、版本发布单 `releases.html`，以及文档源 `site/docs/`（使用指南、版本说明镜像、PRD 与指南配图）。
+  - `site/` — 纯静态站点，GitHub Pages 发布根，无构建链、无外部依赖：落地页 `index.html`、使用指南 `guide.html`、版本发布单 `releases.html`，以及文档源 `site/docs/`（使用指南、版本说明镜像、PRD 与指南配图）。`guide.html` 用 `site/assets/js/markdown.js` 就地渲染 `site/docs/` 的 Markdown，章节清单维护在 `site/assets/js/guide.js` 的 `STAGES` 里。
   - GitHub Releases — Windows 安装包、便携版与 `SHA256SUMS.txt`。
 - 目标远程地址统一为 `https://github.com/luoqianshi/Field-Insight-Release`；仓库改名时必须全局替换 README、`site/index.html` 与本文件中的该地址。
 
@@ -44,10 +44,12 @@ git diff --cached --name-status
 ```
 
 - 站点验收基线：1440px 与 390px 宽度下无横向滚动、导航可折叠、两张产品图表正常显示、所有下载与文档链接有明确目标、浏览器控制台无报错。
+- 指南页额外基线：`guide.html` 的 13 个章节均可切换且正文非空，`site/docs/` 内的相对链接与配图不出现 404，新增章节后要确认 `STAGES`、`site/docs/` 文件与左侧导航三者一致。
 
 ## 文档更新
 
 - 影响安装、使用或验证方式时，同步更新 `README.md`、`site/docs/getting-started.md` 与 `site/index.html` 中的对应表述。
+- 指南 Markdown 的标题与站点文案都属于衬线显示体用字，改动后重新生成中文子集：`powershell -NoProfile -ExecutionPolicy Bypass -File tools\update-font-subset.ps1`。
 - App 新版本发布时同步：`site/docs/releases/vX.Y.Z.md`、`site/docs/releases/README.md` 索引、站点首屏版本号与下载文件表、`site/releases.html` 发布单的时间线条目与版本区块、`CHANGELOG.md` 的 `Unreleased`。
 - 项目采用 PRD 时，较大需求先定义范围和验收标准。原型验证改变需求时，同步更新相关 PRD。
 - 完成重要改动后，在 `LOG.md` 顶部增加一条记录，包含时间、改动、原因和验证结果。

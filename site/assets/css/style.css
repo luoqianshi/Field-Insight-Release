@@ -9,8 +9,9 @@
    - Fraunces_400-700_normal.woff2   — Undercase Type，拉丁子集，可变字重 400–700
    - JetBrainsMono_var.woff2         — Philipp Nurullin / JetBrains，可变字重 100–800
    - NotoSerifSC_700_page-subset.woff2 — Google，按 site/ 下全部页面（index.html、
-     releases.html 等）实际用字子集化，仅 700 字重（标题、品牌名、指标数字都用 700）；
-     改动页面中文文案后必须重新生成，否则新字回退到系统宋体族：
+     releases.html、guide.html）实际用字，外加 site/docs/ 里 Markdown 的标题用字
+     子集化，仅 700 字重（标题、品牌名、指标数字都用 700）；
+     改动页面中文文案或指南标题后必须重新生成，否则新字回退到系统宋体族：
      powershell -NoProfile -ExecutionPolicy Bypass -File tools\update-font-subset.ps1
    ---------- */
 
@@ -1222,6 +1223,14 @@ code {
     gap: 11px;
 }
 
+.docs-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin-top: 28px;
+}
+
 /* ---------- Releases ---------- */
 
 .release-grid {
@@ -1861,6 +1870,474 @@ code {
     overflow-wrap: anywhere;
 }
 
+/* ---------- 指南页面（guide.html） ---------- */
+
+.guide-layout {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 44px;
+    align-items: start;
+    padding: 48px 0 96px;
+}
+
+.guide-main {
+    min-width: 0;
+}
+
+/* 左侧阶段章节导航 */
+
+.guide-rail {
+    position: sticky;
+    top: 104px;
+}
+
+.guide-toc {
+    max-height: calc(100vh - 152px);
+    overflow-y: auto;
+    padding: 22px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.gs-stage + .gs-stage {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+}
+
+.gs-stage-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.gs-stage-no {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--brand-strong);
+}
+
+.gs-stage-hint {
+    margin: 4px 0 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.gs-list {
+    display: grid;
+    gap: 3px;
+}
+
+.gs-link {
+    display: block;
+    position: relative;
+    padding: 8px 11px 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gs-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--brand-line);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gs-link:hover {
+    background: var(--brand-wash);
+    color: var(--brand-ink);
+}
+
+.gs-link.is-active {
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+    font-weight: 600;
+}
+
+.gs-link.is-active::before {
+    background: var(--brand);
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.18);
+}
+
+.guide-toc-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guide-toc-toggle svg {
+    width: 16px;
+    height: 16px;
+    color: var(--brand-deep);
+}
+
+.guide-toc-toggle:hover {
+    border-color: var(--brand-line);
+    background: var(--brand-wash);
+    color: var(--brand-ink);
+}
+
+/* 右侧 Markdown 正文 */
+
+.doc-entry {
+    padding: 34px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.doc-head {
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.doc-stage {
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand-deep);
+}
+
+.doc-title {
+    font-size: clamp(24px, 2.6vw, 34px);
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+}
+
+.doc-note {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.doc-note a {
+    color: var(--brand-deep);
+    font-weight: 600;
+}
+
+.doc-note a:hover {
+    color: var(--brand-ink);
+}
+
+.doc-body {
+    padding-top: 6px;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--ink-2);
+    /* 正文里的目录路径（data/output/datasets/…）是不含断行机会的长拉丁串，
+       窄屏下会把 li 撑破整页；这里统一允许折行，代码与表格继承同一规则。 */
+    overflow-wrap: anywhere;
+}
+
+.doc-body > * {
+    min-width: 0;
+}
+
+.doc-body p {
+    margin: 0 0 16px;
+}
+
+.doc-body h2 {
+    margin: 38px 0 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 22px;
+    letter-spacing: 0.01em;
+}
+
+.doc-body h3 {
+    margin: 26px 0 10px;
+    font-size: 17.5px;
+    letter-spacing: 0.02em;
+}
+
+.doc-body h4 {
+    margin: 22px 0 8px;
+    font-size: 15.5px;
+    letter-spacing: 0.02em;
+}
+
+.doc-body > h2:first-child {
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.doc-body strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.doc-body ul,
+.doc-body ol {
+    margin: 0 0 16px;
+    list-style: none;
+}
+
+.doc-body ul {
+    padding-left: 20px;
+}
+
+.doc-body ul > li {
+    position: relative;
+    padding-left: 4px;
+}
+
+.doc-body ul > li::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--brand-pale);
+}
+
+.doc-body ul ul > li::before {
+    background: var(--brand-line);
+}
+
+.doc-body ol {
+    counter-reset: doc-step;
+    padding-left: 0;
+}
+
+.doc-body ol > li {
+    position: relative;
+    counter-increment: doc-step;
+    padding-left: 34px;
+}
+
+.doc-body ol > li::before {
+    content: counter(doc-step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--brand-strong);
+}
+
+.doc-body li > ul,
+.doc-body li > ol {
+    margin: 8px 0 0;
+}
+
+.doc-body li + li {
+    margin-top: 6px;
+}
+
+.doc-body a {
+    color: var(--brand-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--brand-line);
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.doc-body a:hover {
+    color: var(--brand-ink);
+    text-decoration-color: currentColor;
+}
+
+.doc-body blockquote {
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--brand-line);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--brand-wash);
+    font-size: 14.5px;
+    color: var(--ink-2);
+}
+
+.doc-body blockquote p {
+    margin: 0;
+}
+
+.doc-body hr {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.doc-body .code-block {
+    margin: 0 0 18px;
+}
+
+.doc-body :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+    overflow-wrap: anywhere;
+}
+
+.doc-table-wrap {
+    margin: 0 0 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow-x: auto;
+}
+
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.doc-table th {
+    padding: 11px 14px;
+    background: var(--brand-wash);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--brand-ink);
+    white-space: nowrap;
+}
+
+.doc-table td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    vertical-align: top;
+}
+
+.doc-table td code {
+    overflow-wrap: anywhere;
+}
+
+.doc-figure {
+    margin: 22px 0;
+    padding: 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.doc-figure img {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.doc-figure figcaption {
+    padding: 12px 6px 2px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-align: center;
+}
+
+.doc-state {
+    padding: 22px;
+    border: 1px dashed var(--brand-line);
+    border-radius: var(--radius-sm);
+    background: var(--brand-wash);
+    font-size: 14px;
+    color: var(--ink-2);
+}
+
+.doc-state p {
+    margin: 0 0 12px;
+}
+
+.doc-state-error {
+    border-color: #d5ded6;
+    background: var(--surface-alt);
+}
+
+.doc-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 34px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+}
+
+.pager {
+    display: grid;
+    gap: 4px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pager span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.pager strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.pager:hover {
+    border-color: var(--brand-line);
+    background: var(--brand-wash);
+}
+
+.pager-next {
+    text-align: right;
+}
+
+.doc-disclaimer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.doc-disclaimer a {
+    color: var(--brand-deep);
+    font-weight: 600;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -1972,6 +2449,11 @@ code {
 
     .release-layout {
         grid-template-columns: 216px minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .guide-layout {
+        grid-template-columns: 232px minmax(0, 1fr);
         gap: 32px;
     }
 
@@ -2100,6 +2582,40 @@ code {
         display: none;
     }
 
+    .guide-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 32px 0 72px;
+    }
+
+    .guide-rail {
+        position: static;
+    }
+
+    /* 窄屏把章节导航收起来，由「章节导航」按钮开合，避免正文被推到很远 */
+    .guide-toc {
+        display: none;
+        max-height: 60vh;
+        margin-bottom: 24px;
+        padding: 18px 16px;
+    }
+
+    .guide-page.toc-open .guide-toc {
+        display: block;
+    }
+
+    .guide-toc-toggle {
+        display: inline-flex;
+    }
+
+    .doc-entry {
+        padding: 22px;
+    }
+
+    .doc-body {
+        font-size: 15px;
+    }
+
     .release-entry + .release-entry {
         margin-top: 40px;
         padding-top: 40px;
@@ -2176,6 +2692,20 @@ code {
 
     .page-hero-actions {
         gap: 14px;
+    }
+
+    .doc-pager {
+        grid-template-columns: 1fr;
+    }
+
+    .pager-next {
+        text-align: left;
+    }
+
+    .doc-body h2 {
+        margin-top: 30px;
+        padding-top: 20px;
+        font-size: 20px;
     }
 
     .change-group,

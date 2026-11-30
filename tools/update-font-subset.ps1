@@ -9,8 +9,10 @@
     标题出现「一部分衬线、一部分黑体」的混排。
 
     脚本做三件事：
-      1. 从 site/ 下的全部 HTML 页面（index.html、releases.html 等）提取渲染文本里
-         需要子集化的码点；新增站点页面无需改脚本；
+      1. 从 site/ 下的全部 HTML 页面（index.html、releases.html、guide.html 等）与
+         site/docs/ 里 Markdown 的标题行提取需要子集化的码点；新增站点页面无需改脚本，
+         但指南页正文由前端渲染 site/docs/ 的 Markdown，其 h1-h4 同样走衬线显示体，
+         所以标题用字必须一并计入；
       2. 走 Google Fonts 的 text= 子集接口下载对应字重的 woff2；
       3. 用响应里的 unicode-range 反查覆盖率，缺字就列出码点。
 
@@ -19,7 +21,7 @@
 
 .PARAMETER Scope
     All（默认）：页面全部可见文本的用字，子集偏大但最安全。
-    Headings：只取 h1-h4、dt 与品牌名的用字，体积更小；
+    Headings：只取 HTML 的 h1-h4、dt、品牌名与 Markdown 标题的用字，体积更小；
               若以后给正文或引用也套显示字体，就会缺字。
 
 .PARAMETER Weights
@@ -66,6 +68,7 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 $SiteDir = Join-Path $RepoRoot 'site'
 $HtmlFiles = @(Get-ChildItem -LiteralPath $SiteDir -Filter '*.html' -File | Sort-Object Name)
 $FontDir = Join-Path $RepoRoot 'site\assets\fonts'
+$DocsRoot = Join-Path $SiteDir 'docs'
 
 function Write-Step([string]$Message) { Write-Host "==> $Message" }
 
@@ -108,6 +111,25 @@ function Get-PageText {
     foreach ($key in $entities.Keys) { $text = $text.Replace($key, $entities[$key]) }
 
     return $text
+}
+
+function Get-MdHeadingText {
+    param([string]$Root)
+
+    # site/guide.html 用 FiMarkdown 把 site/docs/ 的 Markdown 渲染成 h1-h4，
+    # 这些标题走 --font-display（衬线），所以标题用字必须一并进子集。
+    # 围栏代码块里的 # 注释是等宽字体，跳过以免白白放大子集。
+    if (-not (Test-Path $Root)) { return '' }
+    $parts = @()
+    Get-ChildItem -Path $Root -Recurse -Filter *.md | ForEach-Object {
+        $inFence = $false
+        foreach ($line in [System.IO.File]::ReadAllLines($_.FullName, [System.Text.Encoding]::UTF8)) {
+            if ($line -match '^\s*(```|~~~)') { $inFence = -not $inFence; continue }
+            if ($inFence) { continue }
+            if ($line -match '^#{1,6}[ \t]+(.+)$') { $parts += $Matches[1] }
+        }
+    }
+    return $parts -join ' '
 }
 
 function Get-SubsetCodepoints {
@@ -270,10 +292,13 @@ New-Item -ItemType Directory -Force -Path $FontDir | Out-Null
 
 Write-Host "仓库根：$RepoRoot"
 Write-Host ("扫描页面：{0}" -f (($HtmlFiles | ForEach-Object { $_.Name }) -join ', '))
+Write-Host "指南标题：$DocsRoot"
 Write-Host "提取范围：$Scope"
 
 $pageText = ($HtmlFiles | ForEach-Object { Get-PageText -Path $_.FullName -Scope $Scope }) -join ' '
-$required = Get-SubsetCodepoints -Text $pageText
+# 指南页的正文标题来自 site/docs/ 的 Markdown，不在 HTML 里，必须单独取
+$mdText = Get-MdHeadingText -Root $DocsRoot
+$required = Get-SubsetCodepoints -Text ($pageText + ' ' + $mdText)
 if ($required.Count -eq 0) { throw '没有提取到任何需要子集化的字符，检查站点页面是否为空。' }
 
 $preview = (($required | Select-Object -First 60 | ForEach-Object { [char]$_ }) -join '')

@@ -9,7 +9,7 @@
 本仓库只做四件事：
 
 1. **发布完整版安装包**：Windows 安装包、便携版与 `SHA256SUMS.txt` 只通过 [GitHub Releases](https://github.com/luoqianshi/Field-Insight-Release/releases) 分发，二进制不入 Git。
-2. **沉淀并部署产品站点**：[`site/`](site/index.html) 为纯静态页面（落地页、版本发布单与 `site/docs/` 文档源），通过 GitHub Pages 发布，不引入构建链与外部依赖。
+2. **沉淀并部署产品站点**：[`site/`](site/index.html) 为纯静态页面（落地页、使用指南、版本发布单与 `site/docs/` 文档源），通过 GitHub Pages 发布，不引入构建链与外部依赖。
 3. **沉淀产品使用指南**：[`site/docs/`](site/docs/README.md) 保存安装、模块操作、FAQ 与排障文档，随版本持续更新。
 4. **隔离公开与私有内容**：公开仓库只保留对外内容，源代码、模型权重、数据集与内部研发记录留在私有仓库，代码暂不开源也能正常发布产品。
 
@@ -19,7 +19,7 @@
 |---|---|---|
 | 源代码、模型权重、示例数据 | 不包含 | 全部在此维护 |
 | 安装包二进制 | Releases 分发，不入 Git | 构建、冻结验证与内部测试 |
-| 产品落地页与发布单 | `site/` | 不维护 |
+| 产品落地页、指南页与发布单 | `site/` | 不维护 |
 | 使用指南 | `site/docs/` | 内部 PRD、bug/update 记录 |
 | 版本说明 | `site/docs/releases/` 对外镜像 | `VERSIONS.md` 完整版本历史 |
 | 问题反馈 | Issues | 内部缺陷跟踪 |
@@ -30,7 +30,7 @@
 |---|---|
 | 下载并安装 | [下载最新版本](#下载最新版本) |
 | 了解产品能力 | [在线落地页](https://luoqianshi.github.io/Field-Insight-Release/) |
-| 学习具体操作 | [使用指南](site/docs/README.md) |
+| 学习具体操作 | [在线使用指南](https://luoqianshi.github.io/Field-Insight-Release/guide.html) 或 [文档源](site/docs/README.md) |
 | 反馈问题 | [Issues](https://github.com/luoqianshi/Field-Insight-Release/issues) |
 | 查看源代码 | 暂未开源，见[仓库分工](#与私有代码仓库的分工) |
 
@@ -66,6 +66,8 @@
 
 ## 使用指南
 
+指南有两个入口：站内的[在线使用指南](https://luoqianshi.github.io/Field-Insight-Release/guide.html)（左侧按阶段导航章节，右侧渲染下面的 Markdown 正文，含功能配图），以及仓库内可直接阅读的 Markdown 源。
+
 | 文档 | 内容 |
 |---|---|
 | [使用指南总索引](site/docs/README.md) | 按「新用户 → 日常使用 → 遇到问题 → 版本与发布」编排 |
@@ -79,9 +81,10 @@
 站点源码位于 [`site/`](site/index.html)，通过 GitHub Pages 发布：
 
 - 落地页 <https://luoqianshi.github.io/Field-Insight-Release/>
+- 使用指南 <https://luoqianshi.github.io/Field-Insight-Release/guide.html>
 - 版本发布单 <https://luoqianshi.github.io/Field-Insight-Release/releases.html>
 
-修改 `site/`（含 `site/docs/`）后推送到 `master`，[Pages 工作流](.github/workflows/deploy-pages.yml) 会自动重新部署。指南正文以 Markdown 沉淀在 `site/docs/`，GitHub 上直接渲染阅读。
+修改 `site/`（含 `site/docs/`）后推送到 `master`，[Pages 工作流](.github/workflows/deploy-pages.yml) 会自动重新部署。指南正文只有 `site/docs/` 这一份 Markdown 源：站内指南页用自带的零依赖渲染器就地读取，GitHub 上也能直接渲染阅读，站点不再另存一份文案。
 
 ## 版本记录
 
@@ -110,9 +113,14 @@
 ├── AGENTS.md              # Agent 工作约定
 ├── CHANGELOG.md           # 本仓库变更记录
 ├── LOG.md                 # 重要改动工作日志
+├── tools/                 # 字体子集维护脚本
 ├── .github/workflows/     # GitHub Pages 部署
-└── site/                  # Pages 发布根：落地页、版本发布单，以及 docs/ 文档源
-    └── docs/              # 使用指南、版本说明、发版流程与 PRD（含 guide/ 配图）
+└── site/                  # Pages 发布根
+    ├── index.html         # 落地页
+    ├── guide.html         # 使用指南：左侧阶段章节导航 + Markdown 渲染
+    ├── releases.html      # 版本发布单
+    ├── assets/            # 样式、脚本、自托管字体与站点图片
+    └── docs/              # 使用指南、版本说明、发版流程与 PRD（含 assets/img/guide 配图）
 ```
 
 ## 维护与验证
@@ -120,9 +128,9 @@
 本仓库没有构建链，站点为纯静态文件：
 
 ```powershell
-# 本地预览落地页
+# 本地预览站点（落地页 / 指南页 / 发布单）
 python -m http.server 4173 --directory site
-# 浏览器打开 http://localhost:4173/
+# 浏览器打开 http://localhost:4173/ 、http://localhost:4173/guide.html
 ```
 
 提交前检查新增路径是否属于任务范围：
