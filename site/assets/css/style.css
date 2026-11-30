@@ -615,31 +615,6 @@ code {
     background: linear-gradient(160deg, var(--brand-wash), rgba(234, 245, 234, 0.5));
 }
 
-/* 官方 App 图标印章，压在卡片左下角 */
-.pipeline-seal {
-    position: absolute;
-    bottom: -38px;
-    left: -22px;
-    width: 64px;
-    height: 64px;
-    padding: 0;
-    border: 4px solid var(--surface);
-    border-radius: 22.5%;
-    background: var(--surface);
-    box-shadow: var(--shadow-lift);
-    animation: floaty 4.6s ease-in-out infinite;
-}
-
-@keyframes floaty {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
 .pipeline-head {
     display: flex;
     align-items: center;
@@ -1532,13 +1507,6 @@ code {
 
     .hero-stats dt {
         font-size: 26px;
-    }
-
-    .pipeline-seal {
-        width: 52px;
-        height: 52px;
-        bottom: -30px;
-        left: -12px;
     }
 
     .feature-card,

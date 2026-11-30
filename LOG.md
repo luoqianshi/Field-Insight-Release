@@ -1,5 +1,12 @@
 # 工作日志
 
+## 2026-11-30 14:18 +08:00 · 移除首屏悬浮的应用图标印章
+
+- **改动** 删除 `site/index.html` 首屏流水线卡片里的 `<img class="pipeline-seal">`，并移除 `site/assets/css/style.css` 中的 `.pipeline-seal` 规则、仅供它使用的 `@keyframes floaty` 动画，以及 860px 断点内对它的尺寸覆写。`assets/img/app-icon-md.svg` 仍被 favicon、页眉页脚品牌标记和下载卡使用，予以保留。
+- **原因** 该图标绝对定位压在卡片左下外侧并持续上下浮动，视觉上像一个与页面无关的悬浮控件，且会随窗口高度与相邻文案重叠；用户要求删除。
+- **验证** `python -m http.server 4173 --directory site` + 浏览器检查：1440×900 下 `document.querySelector('.pipeline-seal')` 为 null，卡片左下外侧 7 个命中点全部落在容器上、无越界后代元素；390×844 下 `scrollWidth == clientWidth`（375）无横向溢出、导航保持折叠；控制台 0 error，9 条资源请求全部 200。本次只减少渲染文字，不影响中文衬线子集的用字覆盖，无需重新生成字体子集。
+- **关联** [落地页改用图标体系品牌与衬线字体](#2026-11-30-1315-0800-落地页改用图标体系品牌与衬线字体)
+
 ## 2026-11-30 13:40 +08:00 · 新增字体子集维护脚本
 
 - **改动** 新增 `tools/update-font-subset.ps1`（PowerShell 5.1，纯在线接口，不依赖 Python/fonttools/npm）：从 `site/index.html` 剥离注释、脚本、样式与标签后提取需要子集化的码点，走 Google Fonts 的 `text=` 接口生成 `NotoSerifSC_700_page-subset.woff2`，并用响应里的 `unicode-range` 反查覆盖率、逐字列出缺字码点；下载先落 `.tmp` 并校验 `wOF2` 魔数与体积后才替换原文件。参数：`-Scope All|Headings`（374 码点/69 KB 与 110 码点/22 KB）、`-Weights`、`-Latin`（顺带刷新 Fraunces 与 JetBrains Mono 拉丁子集）、`-CheckOnly`（只校验不写文件，可作发版检查）。同时在 `style.css` 的字体注释里写明改动中文文案后要跑该命令。
