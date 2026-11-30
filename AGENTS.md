@@ -1,0 +1,60 @@
+# Agent 工作约定
+
+## 项目入口
+
+- 从 [`README.md`](README.md) 了解仓库定位、下载入口与目录结构。
+- 本仓库是 Field-Insight（田间智瞰）的**公开发布仓库**，只包含三类内容：
+  - `site/` — 纯静态产品落地页，GitHub Pages 发布根，无构建链、无外部依赖。
+  - `docs/` — 产品使用指南、版本说明镜像、PRD。
+  - GitHub Releases — Windows 安装包、便携版与 `SHA256SUMS.txt`。
+- 目标远程地址统一为 `https://github.com/luoqianshi/Field-Insight-Release`；仓库改名时必须全局替换 README、`site/index.html` 与本文件中的该地址。
+
+## 仓库边界
+
+- 禁止提交：产品源代码、模型权重、示例影像与数据集、安装包/压缩包等二进制、用户数据、私有仓库的 PRD/bug_report 等内部文档。
+- 安装包只通过 GitHub Releases 分发；本地构建或解压产物放在仓库外的临时目录，必要时使用 `release-artifacts/`（已被忽略）。
+- 本仓库不引入 Node/npm 工具链；不要为站点添加打包步骤或外部 CDN 依赖。
+
+## 临时产物与仓库结构
+
+- 讨论、评估和规划默认在对话中交付。任务明确要求保存方案时，沿用 `docs/prd/` 或 `.trae/documents/`。
+- 临时草稿、日志和中间产物优先写入仓库外的任务临时目录。必须写入工作树时，统一放在根目录的 `.agent-tmp/` 下。
+- 调用 Superpowers 等会生成文件的工作流前，确认输出位置符合本约定。工具必须写入约定以外且任务未指定的位置时，先说明路径并取得确认。提交行为沿用本仓库的授权约定。
+- 新增顶层目录，或新增和修改 `.codex/`、`.qoder/`、`.trae/` 中的项目配置，应有当前任务的明确依据。其他交付文件沿用现有目录结构。
+- 实施前和交付前用 `git status --short --untracked-files=all` 对照工作树，检查新增路径是否属于任务范围。获准提交时，用 `git diff --cached --name-status` 核对待提交路径。
+
+## 实现与验证
+
+- 保留用户已有的未提交改动，复用仓库中适用的实现和约定。
+- 改动完成后运行与本次变更相关的检查。交付时说明实际执行的命令、结果和未验证的部分。
+- 可直接使用的检查命令：
+
+```powershell
+# 本地预览站点（纯静态，无构建）
+python -m http.server 4173 --directory site
+
+# 检查 Markdown 相对链接目标是否存在（示例：逐条核对 docs 内的链接）
+Select-String -Path docs\**\*.md,docs\*.md -Pattern '\]\((?!https?://)' -AllMatches
+
+# 确认忽略规则生效
+git check-ignore -v release-artifacts\demo.exe .agent-tmp\scratch.txt
+
+# 核对工作树与暂存范围
+git status --short --untracked-files=all
+git diff --cached --name-status
+```
+
+- 站点验收基线：1440px 与 390px 宽度下无横向滚动、导航可折叠、两张产品图表正常显示、所有下载与文档链接有明确目标、浏览器控制台无报错。
+
+## 文档更新
+
+- 影响安装、使用或验证方式时，同步更新 `README.md`、`docs/getting-started.md` 与 `site/index.html` 中的对应表述。
+- App 新版本发布时同步：`docs/releases/vX.Y.Z.md`、`docs/releases/README.md` 索引、站点首屏版本号与下载文件表、`CHANGELOG.md` 的 `Unreleased`。
+- 项目采用 PRD 时，较大需求先定义范围和验收标准。原型验证改变需求时，同步更新相关 PRD。
+- 完成重要改动后，在 `LOG.md` 顶部增加一条记录，包含时间、改动、原因和验证结果。
+
+## 提交与发布
+
+- 默认分支 `master`；提交信息使用 Conventional Commits（`feat` / `fix` / `docs` / `chore` 等）。
+- 执行提交、推送或发版前，确认当前任务已授权相应操作；不擅自创建远程仓库或推送。
+- 发版流程以 [`docs/release-process.md`](docs/release-process.md) 为准：私有仓库构建与验证 → 计算 SHA256 → 本仓库 Releases 上传产物 → 同步版本说明与站点 → 提交。

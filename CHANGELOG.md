@@ -1,0 +1,29 @@
+# 变更记录
+
+本文件记录本仓库自身（公开发布入口、落地页、使用指南）的变化，与 App 版本号解耦。
+App 每个版本的对外说明见 [`docs/releases/`](docs/releases/README.md)。
+
+## Unreleased
+
+### 新增
+
+- 公开仓库基础约定：采用 meta-rule 模板落地 `README.md`、`AGENTS.md`、`.gitignore`、`.editorconfig`、`LOG.md`、`CHANGELOG.md` 与 PRD 模板。
+- 静态产品落地页 `site/`：产品能力、技术架构、两种运行形态、下载与系统要求、使用指南入口、版本更新。
+- 产品使用指南 `docs/`：安装与首次启动、六个模块指南、常见问题、排障、发版流程。
+- 版本说明镜像 `docs/releases/`：收录 v0.6.0、v0.6.5。
+- GitHub Pages 部署工作流 `.github/workflows/deploy-pages.yml`，仅发布 `site/`。
+
+<!--
+把用户可感知的变化写在 Unreleased 下，按需要使用新增、变更、修复或移除等小节。
+正式发布时，把实际发布内容移到下方的新版本小节，保留 Unreleased 供下一轮迭代使用。
+
+## v1.2.0 · YYYY-MM-DD
+
+### 新增
+
+- [写明用户可以使用的新功能。]
+
+### 升级说明
+
+- [如有兼容性变化，说明受影响的用法和迁移步骤。]
+-->

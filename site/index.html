@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>田间智瞰 · Field-Insight — 基于无人机图像的大田农作物智能监测系统</title>
+    <meta name="description" content="田间智瞰（Field-Insight）是基于无人机图像的大田农作物智能监测与管理系统，覆盖数据管理、数据处理、数据集管理、算法广场四个模块，提供 Windows 桌面端，本地完成检测与计数。">
+    <meta name="theme-color" content="#10B981">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="田间智瞰 · Field-Insight">
+    <meta property="og:description" content="基于无人机图像的大田农作物智能监测与管理系统：四模块闭环，Windows 桌面端本地推理。">
+    <meta property="og:image" content="assets/img/function.png">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Cpath d='M9 21c0-7 5-11 14-12 0 9-4 14-11 14' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M9 23c3-5 7-8 12-10' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="田间智瞰首页">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 21c0-7 5-11 14-12 0 9-4 14-11 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M9 23c3-5 7-8 12-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="brand-text">田间智瞰<small>Field-Insight</small></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+                <span class="sr-only">打开导航菜单</span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <a href="#features">能力</a>
+                <a href="#architecture">架构</a>
+                <a href="#download">下载</a>
+                <a href="#docs">指南</a>
+                <a href="#releases">版本</a>
+                <a class="nav-cta" href="https://github.com/luoqianshi/Field-Insight-Release/releases/latest" target="_blank" rel="noopener">获取安装包</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Windows 桌面端 · v0.6.5</p>
+                    <h1>把无人机影像，<br>变成可执行的田间判断</h1>
+                    <p class="lede">田间智瞰（Field-Insight）面向大田农作物，打通数据管理、数据处理、数据集管理与算法广场四个模块，在本机完成检测与计数，影像与结果不出设备。</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="https://github.com/luoqianshi/Field-Insight-Release/releases/latest" target="_blank" rel="noopener">
+                            下载 v0.6.5 安装包
+                        </a>
+                        <a class="btn btn-ghost" href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/README.md" target="_blank" rel="noopener">
+                            阅读使用指南
+                        </a>
+                    </div>
+                    <dl class="hero-stats">
+                        <div><dt>4</dt><dd>业务模块闭环</dd></div>
+                        <div><dt>11</dt><dd>检测模型可切换</dd></div>
+                        <div><dt>CPU</dt><dd>本地推理，无需显卡</dd></div>
+                        <div><dt>0</dt><dd>影像上传云端</dd></div>
+                    </dl>
+                </div>
+
+                <div class="hero-visual" aria-label="田间智瞰处理流水线示意">
+                    <div class="pipeline-card">
+                        <div class="pipeline-head">
+                            <span class="pipeline-title">一条影像的处理路径</span>
+                            <span class="pipeline-badge">本地运行</span>
+                        </div>
+                        <ol class="pipeline">
+                            <li>
+                                <span class="step-index">01</span>
+                                <span class="step-body"><strong>无人机影像入库</strong><small>架次登记 · 路径扫描 · 元数据</small></span>
+                            </li>
+                            <li>
+                                <span class="step-index">02</span>
+                                <span class="step-body"><strong>增强与切分</strong><small>CLAHE 增强 · 滑窗裁切</small></span>
+                            </li>
+                            <li>
+                                <span class="step-index">03</span>
+                                <span class="step-body"><strong>模型检测</strong><small>11 个模型注册与热切换</small></span>
+                            </li>
+                            <li>
+                                <span class="step-index">04</span>
+                                <span class="step-body"><strong>计数与回看</strong><small>运行记录 · 原图与结果并排</small></span>
+                            </li>
+                        </ol>
+                        <div class="pipeline-foot">
+                            <span class="pulse" aria-hidden="true"></span>
+                            数据根 <code>%LOCALAPPDATA%\TianJianZhiKan</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="features">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow">产品能力</p>
+                    <h2>四个模块，一条完整的数据链路</h2>
+                    <p class="section-lede">从架次登记到计数结果回看，每一步的输入与产物都保存在本地目录，可追溯、可复用。</p>
+                </header>
+
+                <div class="feature-grid">
+                    <article class="feature-card" data-reveal>
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8M8 16h5"/></svg>
+                        </span>
+                        <h3>数据管理</h3>
+                        <p>按架次组织航拍影像，登记作业信息后自动扫描原图，浏览元数据与缩略图。</p>
+                        <ul>
+                            <li>架次登记与路径扫描</li>
+                            <li>元数据与原图浏览</li>
+                            <li>加工数据按架次归档</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card" data-reveal>
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+                        </span>
+                        <h3>数据处理</h3>
+                        <p>针对田间低对比度影像做增强，并按模型输入尺寸切分，处理任务与产物集中查看。</p>
+                        <ul>
+                            <li>CLAHE 局部对比度增强</li>
+                            <li>滑窗裁切与产物命名</li>
+                            <li>任务状态与结果追溯</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card" data-reveal>
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>
+                        </span>
+                        <h3>数据集管理</h3>
+                        <p>识别 COCO、YOLO、VOC 标注目录并原位载入，生成统计报告，支持样本浏览与抽查。</p>
+                        <ul>
+                            <li>三格式自动识别</li>
+                            <li>类别与尺寸分布统计</li>
+                            <li>样本抽查与详情浏览</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card" data-reveal>
+                        <span class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+                        </span>
+                        <h3>算法广场</h3>
+                        <p>模型统一注册与热切换，单图检测与作物计数共用同一套推理引擎，结果可导出回看。</p>
+                        <ul>
+                            <li>模型注册与热切换</li>
+                            <li>幼苗检测与全图计数</li>
+                            <li>运行记录留存原图副本</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <figure class="figure-card" data-reveal>
+                    <img src="assets/img/function.png" width="1520" height="840" alt="田间智瞰四模块功能结构：数据管理、数据处理、数据集管理与算法广场，以及首页工作台与本地存储设置入口" loading="lazy">
+                    <figcaption>四模块功能结构。每个模块的产物写入本地数据根，供下一环节直接使用。</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="architecture">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow">技术架构</p>
+                    <h2>五层结构，桌面端一体化交付</h2>
+                    <p class="section-lede">Electron 负责窗口与进程编排，Vue 承载界面，Flask 提供本机接口，OpenCV 与 PyTorch 完成计算，所有数据落在本地目录。</p>
+                </header>
+
+                <div class="architecture-grid">
+                    <figure class="figure-card figure-plain" data-reveal>
+                        <img src="assets/img/architecture.png" width="1520" height="920" alt="田间智瞰五层架构：桌面运行层、界面展示层、业务服务层、算法计算层与本地数据层" loading="lazy">
+                    </figure>
+                    <div class="layer-list" data-reveal>
+                        <article><span>01</span><div><h3>桌面运行层</h3><p>Electron 窗口、原生目录选择、后端进程启动与退出回收。</p></div></article>
+                        <article><span>02</span><div><h3>界面展示层</h3><p>Vue 3 页面组件、Pinia 状态、任务进度与图像预览。</p></div></article>
+                        <article><span>03</span><div><h3>业务服务层</h3><p>Flask 本机接口，负责架次、处理任务、数据集与模型管理。</p></div></article>
+                        <article><span>04</span><div><h3>算法计算层</h3><p>OpenCV、PyTorch、Ultralytics 检测与全图计数。</p></div></article>
+                        <article><span>05</span><div><h3>本地数据层</h3><p>影像与处理产物、标注数据集、模型权重、结果和配置索引。</p></div></article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="forms">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow">运行形态</p>
+                    <h2>桌面端开箱即用，Web 端灵活部署</h2>
+                    <p class="section-lede">两种形态共用同一套前后端代码，按使用场景选择。</p>
+                </header>
+
+                <div class="compare-table" data-reveal>
+                    <div class="compare-row compare-head">
+                        <div>对比项</div>
+                        <div>Windows 桌面端</div>
+                        <div>Web 全栈</div>
+                    </div>
+                    <div class="compare-row">
+                        <div>组成</div>
+                        <div data-label="桌面端">Electron 壳 + PyInstaller 冻结后端</div>
+                        <div data-label="Web">Flask 单端口托管 API + Vue 构建产物</div>
+                    </div>
+                    <div class="compare-row">
+                        <div>数据根</div>
+                        <div data-label="桌面端"><code>%LOCALAPPDATA%\TianJianZhiKan</code></div>
+                        <div data-label="Web">仓库根目录</div>
+                    </div>
+                    <div class="compare-row">
+                        <div>网络</div>
+                        <div data-label="桌面端">仅监听 <code>127.0.0.1</code> 动态端口</div>
+                        <div data-label="Web">按部署环境配置端口</div>
+                    </div>
+                    <div class="compare-row">
+                        <div>适用场景</div>
+                        <div data-label="桌面端">本机免环境安装，普通用户推荐</div>
+                        <div data-label="Web">开发调试与服务器部署</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark" id="download">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow eyebrow-light">下载与安装</p>
+                    <h2>当前版本 v0.6.5</h2>
+                    <p class="section-lede">2026-11-29 发布 · 主题：计数工作台收敛，新增运行记录与原图副本</p>
+                </header>
+
+                <div class="download-grid">
+                    <div class="download-card" data-reveal>
+                        <div class="download-version">
+                            <span class="version-tag">最新</span>
+                            <strong>v0.6.5</strong>
+                            <span>Windows x64</span>
+                        </div>
+                        <ul class="file-list">
+                            <li><span>NSIS 安装包（推荐）</span><code>TianJianZhiKan-v0.6.5-win-x64-setup.exe</code></li>
+                            <li><span>便携版</span><code>TianJianZhiKan-v0.6.5-win-x64.zip</code></li>
+                            <li><span>校验清单</span><code>SHA256SUMS.txt</code></li>
+                        </ul>
+                        <div class="download-actions">
+                            <a class="btn btn-primary btn-block" href="https://github.com/luoqianshi/Field-Insight-Release/releases/latest" target="_blank" rel="noopener">前往 Releases 下载</a>
+                            <a class="text-link" href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/getting-started.md" target="_blank" rel="noopener">查看安装与校验步骤 →</a>
+                        </div>
+                    </div>
+
+                    <div class="requirements" data-reveal>
+                        <h3>系统要求</h3>
+                        <dl>
+                            <div><dt>操作系统</dt><dd>Windows 10 / 11 x64</dd></div>
+                            <div><dt>磁盘空间</dt><dd>安装后约 1.1 GB</dd></div>
+                            <div><dt>推理设备</dt><dd>CPU（发行版不含 CUDA）</dd></div>
+                            <div><dt>首次启动</dt><dd>后端就绪约 2.5–2.8 秒</dd></div>
+                        </dl>
+                        <p class="notice">
+                            <strong>未签名提示：</strong>安装包未做代码签名，SmartScreen 会显示「未知发布者」。点击「更多信息 → 仍要运行」即可继续，属于预期行为。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="docs">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow">使用指南</p>
+                    <h2>从安装到每个模块的操作说明</h2>
+                    <p class="section-lede">指南以 Markdown 沉淀在仓库中，随版本持续更新，可直接在 GitHub 阅读。</p>
+                </header>
+
+                <div class="doc-grid">
+                    <div class="doc-column" data-reveal>
+                        <h3>入门</h3>
+                        <ul>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/getting-started.md" target="_blank" rel="noopener">安装与首次启动</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/README.md" target="_blank" rel="noopener">使用指南总索引</a></li>
+                        </ul>
+                    </div>
+                    <div class="doc-column" data-reveal>
+                        <h3>模块</h3>
+                        <ul>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/user-guide/01-data-management.md" target="_blank" rel="noopener">数据管理</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/user-guide/02-data-processing.md" target="_blank" rel="noopener">数据处理</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/user-guide/03-dataset-management.md" target="_blank" rel="noopener">数据集管理</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/user-guide/04-algo-detection.md" target="_blank" rel="noopener">算法广场</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/user-guide/05-counting-and-runs.md" target="_blank" rel="noopener">计数与运行记录</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/user-guide/06-settings-and-storage.md" target="_blank" rel="noopener">设置与存储</a></li>
+                        </ul>
+                    </div>
+                    <div class="doc-column" data-reveal>
+                        <h3>支持</h3>
+                        <ul>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/faq.md" target="_blank" rel="noopener">常见问题</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/troubleshooting.md" target="_blank" rel="noopener">排障手册</a></li>
+                            <li><a href="https://github.com/luoqianshi/Field-Insight-Release/issues" target="_blank" rel="noopener">问题反馈</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="releases">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="eyebrow">版本更新</p>
+                    <h2>最近的版本</h2>
+                    <p class="section-lede">完整说明、下载表与 SHA256 见版本说明镜像与 GitHub Releases。</p>
+                </header>
+
+                <div class="release-grid">
+                    <article class="release-card" data-reveal>
+                        <div class="release-meta"><span class="version-tag">v0.6.5</span><time datetime="2026-11-29">2026-11-29</time></div>
+                        <h3>计数工作台收敛</h3>
+                        <p>新增「运行记录」tab 统一收录历史计数运行；计数结果落盘原图副本，结果图与原图并排回看；修正结果图破图与旧记录回退展示。</p>
+                        <a class="text-link" href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/releases/v0.6.5.md" target="_blank" rel="noopener">查看完整说明 →</a>
+                    </article>
+                    <article class="release-card" data-reveal>
+                        <div class="release-meta"><span class="version-tag version-tag-muted">v0.6.0</span><time datetime="2026-11-28">2026-11-28</time></div>
+                        <h3>数据集管理收敛</h3>
+                        <p>移除未落地的「新建数据集」向导，数据集管理统一为扫描载入与统计分析；清理历史 mock 与死配置。</p>
+                        <a class="text-link" href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/releases/v0.6.0.md" target="_blank" rel="noopener">查看完整说明 →</a>
+                    </article>
+                </div>
+
+                <p class="releases-foot" data-reveal>
+                    所有历史产物：<a href="https://github.com/luoqianshi/Field-Insight-Release/releases" target="_blank" rel="noopener">GitHub Releases</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/releases/README.md" target="_blank" rel="noopener">版本说明索引</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="#top" aria-label="回到顶部">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 21c0-7 5-11 14-12 0 9-4 14-11 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M9 23c3-5 7-8 12-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+                    </span>
+                    <span class="brand-text">田间智瞰<small>Field-Insight</small></span>
+                </a>
+                <p>基于无人机图像的大田农作物智能监测与管理系统。</p>
+            </div>
+            <nav class="footer-links" aria-label="页脚导航">
+                <div>
+                    <h4>产品</h4>
+                    <a href="#features">能力</a>
+                    <a href="#architecture">架构</a>
+                    <a href="#download">下载</a>
+                </div>
+                <div>
+                    <h4>文档</h4>
+                    <a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/getting-started.md" target="_blank" rel="noopener">安装指南</a>
+                    <a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/faq.md" target="_blank" rel="noopener">常见问题</a>
+                    <a href="https://github.com/luoqianshi/Field-Insight-Release/blob/master/docs/troubleshooting.md" target="_blank" rel="noopener">排障</a>
+                </div>
+                <div>
+                    <h4>仓库</h4>
+                    <a href="https://github.com/luoqianshi/Field-Insight-Release" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://github.com/luoqianshi/Field-Insight-Release/releases" target="_blank" rel="noopener">Releases</a>
+                    <a href="https://github.com/luoqianshi/Field-Insight-Release/issues" target="_blank" rel="noopener">问题反馈</a>
+                </div>
+            </nav>
+        </div>
+        <div class="container footer-bottom">
+            <p>© <span id="year">2026</span> 田间智瞰 · Field-Insight</p>
+            <p class="footer-note">本仓库为公开发布与文档仓库，不包含源代码；源码仓库独立维护。</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
