@@ -9,6 +9,8 @@ App 每个版本的对外说明见 [`docs/releases/`](docs/releases/README.md)�
 
 - 公开仓库基础约定：采用 meta-rule 模板落地 `README.md`、`AGENTS.md`、`.gitignore`、`.editorconfig`、`LOG.md`、`CHANGELOG.md` 与 PRD 模板。
 - 静态产品落地页 `site/`：产品能力、技术架构、两种运行形态、下载与系统要求、使用指南入口、版本更新。
+- 版本发布单页面 `site/releases.html`：左侧为按阶段导航的发布时间线（滚动时高亮当前版本），右侧为每个版本的主题、主要变更、破坏性变更、下载表与 SHA256、验证摘要、运行要求与已知限制，并收录尚未发布的下一阶段范围。顶部导航「版本」与首页版本更新区、页脚均指向该页面。
+- `tools/update-font-subset.ps1` 改为扫描 `site/` 下全部 HTML 页面提取用字，新增站点页面无需再改脚本。
 - 产品使用指南 `docs/`：安装与首次启动、六个模块指南、常见问题、排障、发版流程。
 - 版本说明镜像 `docs/releases/`：收录 v0.6.0、v0.6.5。
 - GitHub Pages 部署工作流 `.github/workflows/deploy-pages.yml`，仅发布 `site/`。

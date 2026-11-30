@@ -3,13 +3,14 @@
     重新生成落地页自托管字体的用字子集。
 
 .DESCRIPTION
-    落地页的中文衬线标题用的是按 index.html 实际用字裁剪的 Noto Serif SC 子集
+    落地页的中文衬线标题用的是按站点页面实际用字裁剪的 Noto Serif SC 子集
     （见 site/assets/css/style.css 顶部的 @font-face 与授权注释）。
     改动页面中文文案后必须重新生成，否则新增的字会回退到系统宋体族，
     标题出现「一部分衬线、一部分黑体」的混排。
 
     脚本做三件事：
-      1. 从 site/index.html 提取渲染文本里需要子集化的码点；
+      1. 从 site/ 下的全部 HTML 页面（index.html、releases.html 等）提取渲染文本里
+         需要子集化的码点；新增站点页面无需改脚本；
       2. 走 Google Fonts 的 text= 子集接口下载对应字重的 woff2；
       3. 用响应里的 unicode-range 反查覆盖率，缺字就列出码点。
 
@@ -62,7 +63,8 @@ $UserAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
              '(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36'
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$HtmlPath = Join-Path $RepoRoot 'site\index.html'
+$SiteDir = Join-Path $RepoRoot 'site'
+$HtmlFiles = @(Get-ChildItem -LiteralPath $SiteDir -Filter '*.html' -File | Sort-Object Name)
 $FontDir = Join-Path $RepoRoot 'site\assets\fonts'
 
 function Write-Step([string]$Message) { Write-Host "==> $Message" }
@@ -263,14 +265,16 @@ function Update-LatinFont {
 
 # ---------------- 主流程 ----------------
 
-if (-not (Test-Path $HtmlPath)) { throw "找不到 $HtmlPath，请从仓库内运行本脚本。" }
+if ($HtmlFiles.Count -eq 0) { throw "在 $SiteDir 下没找到任何 HTML 页面，请从仓库内运行本脚本。" }
 New-Item -ItemType Directory -Force -Path $FontDir | Out-Null
 
 Write-Host "仓库根：$RepoRoot"
+Write-Host ("扫描页面：{0}" -f (($HtmlFiles | ForEach-Object { $_.Name }) -join ', '))
 Write-Host "提取范围：$Scope"
 
-$required = Get-SubsetCodepoints -Text (Get-PageText -Path $HtmlPath -Scope $Scope)
-if ($required.Count -eq 0) { throw '没有提取到任何需要子集化的字符，检查 index.html 是否为空。' }
+$pageText = ($HtmlFiles | ForEach-Object { Get-PageText -Path $_.FullName -Scope $Scope }) -join ' '
+$required = Get-SubsetCodepoints -Text $pageText
+if ($required.Count -eq 0) { throw '没有提取到任何需要子集化的字符，检查站点页面是否为空。' }
 
 $preview = (($required | Select-Object -First 60 | ForEach-Object { [char]$_ }) -join '')
 Write-Host "待覆盖码点：$($required.Count) 个"

@@ -84,6 +84,7 @@
 
 ## 版本记录
 
+- [版本发布单](https://luoqianshi.github.io/Field-Insight-Release/releases.html)：站内页面，左侧按阶段导航的发布时间线，右侧每个版本的发版细节。
 - [版本说明索引](docs/releases/README.md)：每个版本的变更、下载表与 SHA256。
 - [CHANGELOG](CHANGELOG.md)：本仓库自身的站点、文档与发布入口变化。
 - App 内部完整版本历史由私有代码仓库维护，不在本仓库公开。
@@ -109,7 +110,7 @@
 ├── CHANGELOG.md           # 本仓库变更记录
 ├── LOG.md                 # 重要改动工作日志
 ├── .github/workflows/     # GitHub Pages 部署
-├── site/                  # 静态落地页（Pages 发布根）
+├── site/                  # 静态落地页与版本发布单（Pages 发布根）
 └── docs/                  # 使用指南、版本说明、发版流程与 PRD
 ```
 

@@ -1,5 +1,12 @@
 # 工作日志
 
+## 2026-11-30 14:32 +08:00 · 新增版本发布单页面
+
+- **改动** 新增 `site/releases.html`：左侧 `sticky` 的发布时间线（按阶段分组：`01 收敛期 · 0.6.x` 收录 v0.6.5 与 v0.6.0，`02 规划中` 收录下一阶段范围），右侧为每个版本的发版细节——主题摘要、主要变更分组、破坏性变更、下载表与 SHA256、校验命令、验证摘要、运行要求与已知限制，内容与 `docs/releases/vX.Y.Z.md` 镜像一致；文案取自现有版本说明，未新增事实。`style.css` 增补 `.page-hero`、`.release-layout`、`.release-timeline`、`.release-entry`、`.dl-table`、`.code-block`、`.roadmap-grid` 等区块，全部复用既有设计令牌（绿色系、16px 圆角、双层阴影、衬线标题 + 等宽小标签），并给出 1024/860/540 三档响应式；`main.js` 增加时间线滚动高亮（`aria-current` + `is-active`），放在 reveal 早退之前，`prefers-reduced-motion` 下仍生效；`site/index.html` 顶部导航「版本」改为进入发布单页，首页版本更新区两张卡片与页脚改指向站内发布单；`tools/update-font-subset.ps1` 改为扫描 `site/` 下全部 HTML 提取用字，并重新生成子集（374 → 513 码点，69 KB → 94 KB）。同步 `README.md`、`docs/release-process.md` 与 `CHANGELOG.md`。
+- **原因** 首页的版本更新区只能放两张摘要卡片，发版细节此前只能跳去 GitHub 读 Markdown；需要一处与站点同风格的专门入口，按阶段回看每个版本的完整发布内容。
+- **验证** `python -m http.server --directory site` + Playwright：1440×900 与 390×844 下 `scrollWidth == clientWidth`、无越界元素、控制台 0 条消息、全部资源 200；时间线点击 `#v0-6-5`/`#v0-6-0`/`#roadmap` 均把条目停在视口 92px 处且高亮跟随（滚动到顶、中段、底部亦正确）；移动端汉堡菜单可开合、下载表转为带标签的单列堆叠、命令行折行不横向滚动；中文衬线子集经像素指纹比对 435 个唯一字符 0 个 tofu，`document.fonts.status = loaded`。过程中修掉两处自身缺陷：`.release-entry` 的 `scroll-margin-top` 与全局 `scroll-padding-top` 叠加导致锚点停在 196px、越过判定线；网格项未显式 `min-width: 0` 使长命令行在 390px 下把整页撑到 566px。未验证项：真机 macOS/Safari 与旧版 Edge 的 `sticky` 侧栏观感；发布单内容与 Markdown 镜像的逐字段一致性靠人工核对。
+- **关联** [新增字体子集维护脚本](#2026-11-30-1340-0800-新增字体子集维护脚本) · [落地页改用图标体系品牌与衬线字体](#2026-11-30-1315-0800-落地页改用图标体系品牌与衬线字体) · [发版流程](docs/release-process.md) 步骤 4
+
 ## 2026-11-30 14:18 +08:00 · 移除首屏悬浮的应用图标印章
 
 - **改动** 删除 `site/index.html` 首屏流水线卡片里的 `<img class="pipeline-seal">`，并移除 `site/assets/css/style.css` 中的 `.pipeline-seal` 规则、仅供它使用的 `@keyframes floaty` 动画，以及 860px 断点内对它的尺寸覆写。`assets/img/app-icon-md.svg` 仍被 favicon、页眉页脚品牌标记和下载卡使用，予以保留。
