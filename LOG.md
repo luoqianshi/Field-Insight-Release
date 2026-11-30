@@ -1,5 +1,19 @@
 # 工作日志
 
+## 2026-11-30 13:40 +08:00 · 新增字体子集维护脚本
+
+- **改动** 新增 `tools/update-font-subset.ps1`（PowerShell 5.1，纯在线接口，不依赖 Python/fonttools/npm）：从 `site/index.html` 剥离注释、脚本、样式与标签后提取需要子集化的码点，走 Google Fonts 的 `text=` 接口生成 `NotoSerifSC_700_page-subset.woff2`，并用响应里的 `unicode-range` 反查覆盖率、逐字列出缺字码点；下载先落 `.tmp` 并校验 `wOF2` 魔数与体积后才替换原文件。参数：`-Scope All|Headings`（374 码点/69 KB 与 110 码点/22 KB）、`-Weights`、`-Latin`（顺带刷新 Fraunces 与 JetBrains Mono 拉丁子集）、`-CheckOnly`（只校验不写文件，可作发版检查）。同时在 `style.css` 的字体注释里写明改动中文文案后要跑该命令。
+- **原因** 中文衬线标题用的是按页面实际用字裁剪的子集，文案一改就会「一部分衬线、一部分黑体」混排；此前只能靠手工拼命令重新生成，容易漏做。
+- **验证** 实跑 `-CheckOnly`、默认 `-Scope All`、`-Scope Headings -Latin` 三种路径均成功，覆盖率校验 374/374 通过；`-Latin` 把 `JetBrainsMono_var.woff2` 换成真正的 100–800 可变范围（31 KB → 40 KB），与 `@font-face` 声明一致。重新生成后用 Playwright 复核：三个字面 `loaded`、字体请求全 200、控制台 0 error / 0 warning、全页 442 个唯一字符经像素指纹比对 0 个 tofu，页面 CJK 373 字中 371 字由子集直接提供（未命中的「添」「话」只出现在图表图片的标签文字里，不走显示字体）。未验证项：macOS/旧版 Edge 的回退观感；脚本未在无网络环境下测试失败路径。
+- **关联** [落地页字体改版条目](#2026-11-30-1315-0800-落地页改用图标体系品牌与衬线字体) · [style.css 字体注释](site/assets/css/style.css)
+
+## 2026-11-30 13:15 +08:00 · 落地页改用图标体系品牌与衬线字体
+
+- **改动** `site/assets/css/style.css` 重写设计令牌：品牌色由 emerald（`#10b981` 系）换成图标体系同源的绿色系（主色 `#2e7d32`、强调 `#4caf50`、最深 `#1b5e20`、纸底 `#f0f8ef`、前景 `#1b2a1e`），圆角统一 16px（图标容器 22.5%）、阴影改为双层软扩散，标题切换为衬线显示体、正文保持无衬线、小标签统一等宽大写正字距。新增 `site/assets/fonts/`（Fraunces 可变字重 66 KB、JetBrains Mono 可变字重 40 KB、Noto Serif SC 700 页面用字子集 69 KB，共 174 KB，自托管、无外部 CDN）与 `site/assets/img/app-icon-md.svg`；`site/index.html` 的 favicon、页眉页脚品牌标记、下载卡与流水线印章统一改用官方 `app-icon-md.svg`，四个模块卡与五层架构的图标全部替换为 `.lqs/icon_design/icons/` 的 `xi-*` 线性图标（1.7px 圆头描边、`currentColor` 跟随令牌），并修正 H1 孤字换行、图标印章与「本地运行」徽章重叠、`dd` 被 UA 默认 40px 缩进挤压等问题。
+- **原因** 让公开落地页与 App 的图标/配色体系同源，避免站点与产品视觉两套语言；用衬线标题提升质感。字体选择自托管而非 CDN，遵守本仓库「站点不引外部依赖」的约定；中文衬线采用按页面实际用字子集化，体积可控且渲染稳定。
+- **验证** `python -m http.server 4173 --directory site` + Playwright：1440×900 与 390×844 下 `scrollWidth == clientWidth`、无横向溢出；控制台 0 error / 0 warning；`document.fonts.check` 对 Fraunces、`Fi Serif SC` 700、JetBrains Mono 均为 true，标题用字命中子集；H1 在两个断点均为 2 行且无孤字；四个指标 `dd` 均单行；图标印章与徽章矩形不相交；全部资源请求同源 200。清理后复跑：全部资源请求 200、无失败请求，`document.fonts.status = loaded`，仅保留实际命中的 3 个字面（原先声明的 400 字重子集从未被请求，已连同 `@font-face` 一并删除）。字体来源与授权记录在 `style.css` 顶部注释（均为 SIL OFL 1.1）；未验证项：真机 macOS/旧版 Edge 的衬线回退观感、`prefers-reduced-motion` 下的动效关闭仅静态确认。**注意**：改动 `index.html` 中文文案后需重新生成 `NotoSerifSC_700_page-subset.woff2`，否则新字回退到系统宋体族。
+- **关联** [AGENTS.md](AGENTS.md) 站点验收基线 · 图标体系来源 `Field-Insight/.lqs/icon_design/index.html`
+
 ## 2026-11-30 12:35 +08:00 · 补充仓库用途与发版指引
 
 - **改动** `README.md` 增加「仓库用途」「公开/私有分工」「我该去哪里」三节，补全在线落地页地址与发版五步概览；`docs/README.md` 增加文档范围说明与维护者入口；`docs/release-process.md` 增加职责分工、发布前检查、草稿发布说明与发布后校验命令。
