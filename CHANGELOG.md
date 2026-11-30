@@ -13,6 +13,12 @@ App 每个版本的对外说明见 [`docs/releases/`](docs/releases/README.md)�
 - 版本说明镜像 `docs/releases/`：收录 v0.6.0、v0.6.5。
 - GitHub Pages 部署工作流 `.github/workflows/deploy-pages.yml`，仅发布 `site/`。
 
+### 变更
+
+- `README.md` 增加仓库用途、公开/私有仓库分工与导航表；在线落地页标注为已上线，并补充发版五步概览。
+- `docs/README.md` 补充文档范围说明与维护者发版入口。
+- `docs/release-process.md` 增加职责分工、发布前检查、草稿发布说明与发布后校验命令。
+
 <!--
 把用户可感知的变化写在 Unreleased 下，按需要使用新增、变更、修复或移除等小节。
 正式发布时，把实际发布内容移到下方的新版本小节，保留 Unreleased 供下一轮迭代使用。

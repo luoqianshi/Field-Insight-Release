@@ -4,6 +4,12 @@
 
 本指南对应 **v0.6.5**。文档随版本更新，安装包与校验文件见 [Releases](https://github.com/luoqianshi/Field-Insight-Release/releases/latest)。
 
+## 文档范围
+
+本目录只保存**对外可公开**的使用文档：安装、模块操作、常见问题、排障、版本说明与发版流程。
+
+内部 PRD、bug/update 记录与完整版本历史保留在私有代码仓库，不在本仓库镜像；对外版本说明见 [`releases/`](releases/README.md)。
+
 ## 新用户
 
 1. 阅读[项目说明](../README.md)，确认产品能力与系统要求。
@@ -31,8 +37,10 @@
 ## 版本与发布
 
 - [版本说明索引](releases/README.md)：每个版本的变更、下载表与 SHA256。
-- [发版流程](release-process.md)：维护者使用的构建与发布步骤。
+- [发版流程](release-process.md)：维护者使用的构建、上传、同步与发布后检查步骤。
 - [CHANGELOG](../CHANGELOG.md)：本仓库文档与站点的变化记录。
+
+> 维护者请以 [发版流程](release-process.md) 为唯一操作依据：版本号、Git tag、Release 标题、版本说明文件名与站点版本号必须一致。
 
 ## 术语
 

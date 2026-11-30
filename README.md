@@ -1,8 +1,38 @@
 # 田间智瞰 · Field-Insight
 
-面向使用者的 Field-Insight（田间智瞰）公开发布仓库，承载三件事：**Windows 安装包发布**、**产品介绍落地页**、**产品使用指南**。
+面向使用者的 Field-Insight（田间智瞰）公开发布仓库，承载四件事：**Windows 安装包发布**、**产品介绍落地页**、**产品使用指南**、**与私有代码仓库隔离**。
 
 > 本仓库**不包含源代码**。Field-Insight 源码在独立的私有仓库中维护，暂不开源；本仓库只发布可安装产物、对外文档与站点。
+
+## 仓库用途
+
+本仓库只做四件事：
+
+1. **发布完整版安装包**：Windows 安装包、便携版与 `SHA256SUMS.txt` 只通过 [GitHub Releases](https://github.com/luoqianshi/Field-Insight-Release/releases) 分发，二进制不入 Git。
+2. **沉淀并部署产品落地页**：[`site/`](site/index.html) 为纯静态页面，通过 GitHub Pages 发布，不引入构建链与外部依赖。
+3. **沉淀产品使用指南**：[`docs/`](docs/README.md) 保存安装、模块操作、FAQ 与排障文档，随版本持续更新。
+4. **隔离公开与私有内容**：公开仓库只保留对外内容，源代码、模型权重、数据集与内部研发记录留在私有仓库，代码暂不开源也能正常发布产品。
+
+### 与私有代码仓库的分工
+
+| 内容 | 本仓库（公开） | `luoqianshi/Field-Insight`（私有） |
+|---|---|---|
+| 源代码、模型权重、示例数据 | 不包含 | 全部在此维护 |
+| 安装包二进制 | Releases 分发，不入 Git | 构建、冻结验证与内部测试 |
+| 产品落地页 | `site/` | 不维护 |
+| 使用指南 | `docs/` | 内部 PRD、bug/update 记录 |
+| 版本说明 | `docs/releases/` 对外镜像 | `VERSIONS.md` 完整版本历史 |
+| 问题反馈 | Issues | 内部缺陷跟踪 |
+
+### 我该去哪里
+
+| 我想…… | 入口 |
+|---|---|
+| 下载并安装 | [下载最新版本](#下载最新版本) |
+| 了解产品能力 | [在线落地页](https://luoqianshi.github.io/Field-Insight-Release/) |
+| 学习具体操作 | [使用指南](docs/README.md) |
+| 反馈问题 | [Issues](https://github.com/luoqianshi/Field-Insight-Release/issues) |
+| 查看源代码 | 暂未开源，见[仓库分工](#与私有代码仓库的分工) |
 
 ## 下载最新版本
 
@@ -48,13 +78,27 @@
 
 落地页源码位于 [`site/`](site/index.html)，通过 GitHub Pages 发布：
 
-<https://luoqianshi.github.io/Field-Insight-Release/>（仓库公开并启用 Pages 后生效）
+<https://luoqianshi.github.io/Field-Insight-Release/>
+
+修改 `site/` 后推送到 `master`，[Pages 工作流](.github/workflows/deploy-pages.yml) 会自动重新部署。
 
 ## 版本记录
 
 - [版本说明索引](docs/releases/README.md)：每个版本的变更、下载表与 SHA256。
 - [CHANGELOG](CHANGELOG.md)：本仓库自身的站点、文档与发布入口变化。
 - App 内部完整版本历史由私有代码仓库维护，不在本仓库公开。
+
+## 发版流程
+
+维护者发布新版本时按以下五步执行，完整命令与检查项见 [发版流程](docs/release-process.md)：
+
+1. **构建**：在私有仓库完成冻结验证与安装包构建（后端测试、前端构建、`electron-builder`）。
+2. **校验**：计算 `setup.exe` 与 `zip` 的 SHA256，生成 `SHA256SUMS.txt`。
+3. **发布**：在本仓库创建 `vX.Y.Z` Release，上传安装包、便携版与校验清单。
+4. **同步**：新增 `docs/releases/vX.Y.Z.md` 与索引，更新 `site/index.html` 中的版本号与下载表。
+5. **记录**：更新 `CHANGELOG.md` 与 `LOG.md`，提交并推送 `master`。
+
+版本一致性要求：`electron/package.json`、Git tag、Release 标题、版本说明文件名与站点版本号必须一致。
 
 ## 仓库结构
 
@@ -66,7 +110,7 @@
 ├── LOG.md                 # 重要改动工作日志
 ├── .github/workflows/     # GitHub Pages 部署
 ├── site/                  # 静态落地页（Pages 发布根）
-└── docs/                  # 使用指南、版本说明、PRD
+└── docs/                  # 使用指南、版本说明、发版流程与 PRD
 ```
 
 ## 维护与验证
