@@ -11,6 +11,8 @@
 ## 仓库边界
 
 - 禁止提交：产品源代码、模型权重、示例影像与数据集、安装包/压缩包等二进制、用户数据、私有仓库的 PRD/bug_report 等内部文档。
+- 例外：`site/docs/assets/img/guide/` 下的产品界面截图属于文档配图，可以为讲清功能而包含航拍影像与本机路径；只收能说明操作界面的截图，不单独提交原始影像、标注文件或数据集导出。
+- Releases 资产只有三件：便携版 `TianJianZhiKan-vX.Y.Z-win-x64.zip`、安装包 `TianJianZhiKan-vX.Y.Z-win-x64-setup.exe`、校验清单 `SHA256SUMS.txt`。**不发布也不开源产品源代码**，不上传源码包、模型权重或数据集，也不添加暗示源码可自由使用的 LICENSE。GitHub 为每个 Release 自动生成的 `Source code (zip)` / `Source code (tar.gz)` 只是本仓库对应标签的公开内容快照，不含产品源代码、无法单独删除，也不构成开源承诺。
 - 安装包只通过 GitHub Releases 分发；本地构建或解压产物放在仓库外的临时目录，必要时使用 `release-artifacts/`（已被忽略）。
 - 本仓库不引入 Node/npm 工具链；不要为站点添加打包步骤或外部 CDN 依赖。
 

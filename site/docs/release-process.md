@@ -17,6 +17,7 @@
 - 版本单一来源：私有仓库 `electron/package.json` 的 `version`。
 - 一次发布对应：Git tag `vX.Y.Z`、Release 标题「田间智瞰 vX.Y.Z」、`site/docs/releases/vX.Y.Z.md`、站点中的版本号，四者必须一致。
 - 产物命名固定为 `TianJianZhiKan-vX.Y.Z-win-x64-setup.exe` 与 `TianJianZhiKan-vX.Y.Z-win-x64.zip`（由 electron-builder 配置生成）。
+- **一个 Release 的资产只有三件**：便携版 zip、安装包 setup.exe、校验清单 `SHA256SUMS.txt`。不上传源码包、模型权重或数据集，产品源代码不开源、不通过本仓库发布。GitHub 为每个 Release 自动生成的 `Source code (zip)` / `Source code (tar.gz)` 不属于可管理的上传资产，它只是本仓库对应标签的公开内容快照，不含产品源代码，也无法单独删除。
 - 版本说明会同时用于仓库内浏览与 Release 正文。**跨目录引用必须使用绝对 URL**：Release 正文中的相对链接按仓库根解析，`README.md` 这类写法会指向错误位置。
 - GitHub Releases 单个附件上限 2 GB；当前安装包约 365 MB、便携版约 474 MB，均在范围内。
 
@@ -137,6 +138,7 @@ Get-FileHash "D:\TJZK-release\v0.6.5\TianJianZhiKan-v0.6.5-win-x64-setup.exe" -A
 
 - [ ] Release 不是草稿，三个附件状态均为 `uploaded`，字节数与本地一致。
 - [ ] `SHA256SUMS.txt` 中的哈希与 Release 说明、实际产物一致。
+- [ ] 上一步命令返回的 `assets` 恰好三件（zip / setup.exe / SHA256SUMS.txt），无源码包；页面上多出的 `Source code (zip)` 与 `Source code (tar.gz)` 是自动生成的标签快照，不含产品源代码，属正常。
 - [ ] `site/docs/releases/README.md` 索引与 `site/index.html` 版本号一致。
 - [ ] 版本发布单 `site/releases.html` 的时间线条目与右侧版本区块一一对应，下载表 SHA256 与 `SHA256SUMS.txt` 一致。
 - [ ] 落地页的「下载」按钮指向 `releases/latest`，能解析到新版本。
@@ -147,3 +149,4 @@ Get-FileHash "D:\TJZK-release\v0.6.5\TianJianZhiKan-v0.6.5-win-x64-setup.exe" -A
 
 - 产物有误时，用 `gh release upload --clobber` 替换，并在 Release 说明中注明修订原因。
 - 需要撤下版本时，把 Release 标记为 pre-release 或删除，并同步更新站点与索引，避免用户继续下载问题版本。
+- 「撤下源代码」不是可执行项：Release 页面的两个 Source code 归档由 GitHub 按标签自动生成，不能单独删除；即使删除标签，仓库根 `Code ▸ Download ZIP`、`git clone` 与 `/archive/refs/heads/master.zip` 仍能取到同一内容，而删标签会让 `releases/latest` 与下载直链失配。要控制对外内容，靠的是仓库里不放什么，而不是 Release 上的入口。

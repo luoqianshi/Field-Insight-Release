@@ -31,6 +31,14 @@
 
 ![模型注册：权重文件与模型信息填写](../assets/img/guide/18-model-register.png)
 
+单图检测先选择输入源（拖拽上传，或从已有架次与加工数据中选取），再设置模型、置信度、IoU 与推理尺寸：
+
+![作物检测输入：输入源、推理参数与待检测状态](../assets/img/guide/19-detect-input.png)
+
+推理完成后，原图与标注结果并排展示，下方为按置信度排序的检出列表，可下载结果图或导出 detection_data.json：
+
+![作物检测结果：原图与标注并排及检出列表](../assets/img/guide/20-detect-result.png)
+
 ## 产物与位置
 
 | 内容 | 位置 |
