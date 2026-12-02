@@ -11,6 +11,9 @@ Thumbs.db
 # Agent 任务临时产物
 /.agent-tmp/
 
+# 个人汇报与任务产物
+/.lqs/
+
 # 发布产物：二进制只通过 GitHub Releases 分发，不入库
 /release-artifacts/
 *.exe
